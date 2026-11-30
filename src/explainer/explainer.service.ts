@@ -41,6 +41,7 @@ export class ExplainerService {
     await this.notifierService.notify({
       fingerprint,
       errorType: errorEvent.errorType,
+      service: errorEvent.service,
       summary: explanation.summary,
       rootCause: explanation.rootCause,
       suggestedFix: explanation.suggestedFix,
