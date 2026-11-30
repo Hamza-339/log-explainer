@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { buildDiscordMessage } from './discord-message';
 import { NotificationPayload, WebhookSender } from './webhook-sender.interface';
 
 @Injectable()
@@ -12,7 +13,7 @@ export class HttpWebhookSender implements WebhookSender {
     const response = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(buildDiscordMessage(payload)),
     });
 
     if (!response.ok) {
